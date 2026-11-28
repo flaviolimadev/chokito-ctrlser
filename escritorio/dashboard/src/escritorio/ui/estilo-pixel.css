@@ -1,0 +1,309 @@
+/*
+ * Piloto pixel art · tema de jogo para a casca, o kit e as abas.
+ * Só vale com html[data-estilo="pixel"] (ligado por ?estilo=pixel, ver src/escritorio/arteEstilo.ts).
+ * Sem o atributo, nada aqui se aplica e o tema Modernist segue igual.
+ *
+ * Linguagem: pergaminho e madeira, como as salas em pixel art. Moldura de 3px com cantos em degrau
+ * (clip-path), chanfro claro em cima e escuro embaixo (sombra interna dura), botão afunda ao clicar,
+ * fonte pixel em tudo. Nada de sombra borrada, raio ou degradê.
+ * Fonte hospedada no projeto (public/fonts/pixelify-sans, licença SIL OFL 1.1 em OFL.txt).
+ * É fonte variável: o mesmo arquivo cobre os pesos 400 a 700; os @font-face só valem quando a família é usada.
+ */
+@font-face {
+  font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/pixelify-sans/pixelify-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/pixelify-sans/pixelify-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Dígitos: na Pixelify o 5 parece S e o 3 parece 8 (QA visual reprovou: "1S:39" no relógio). Só os
+   algarismos vêm da VT323 (pixel, com 0 3 5 8 inconfundíveis), na MESMA família: declarada depois, ela ganha
+   nos caracteres 0 a 9 e vale também nos rótulos do canvas da cena. Os descritores (peso 400 a 700, estilo)
+   têm de ser IGUAIS aos da Pixelify: com faixa de peso diferente o navegador escolhe uma face só e, no negrito
+   do canvas, as letras caíam para a Archivo. Licença OFL em /fonts/vt323/OFL.txt. */
+@font-face {
+  font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/fonts/vt323/vt323-latin.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+  size-adjust: 128%;
+}
+
+html[data-estilo="pixel"] {
+  --ev-bg: #f4e8d2;
+  --ev-surface: #ead9bb;
+  --ev-text: #3a2416;
+  --ev-accent: #d8442c;
+  --ev-accent-600: #c23a24;
+  --ev-accent-700: #9e2b18;
+  --ev-accent-100: #fbe3d6;
+  --ev-accent-800: #6e1c0e;
+  --ev-muted: #7a5a43;
+  --ev-divider: #3a2416;
+  --ev-divider-suave: color-mix(in srgb, #3a2416 35%, transparent);
+  --ev-hover: color-mix(in srgb, #3a2416 10%, transparent);
+  --ev-ok: #3d8b37;
+  --ev-alerta: #c77a12;
+  --ev-fonte: "Pixelify Sans", "Archivo", system-ui, sans-serif;
+  --ev-sombra-g: 6px 6px 0 0 color-mix(in srgb, #3a2416 35%, transparent);
+  --px: 3px;
+  --ouro: #e2a63b;
+  --claro: #fffaf0;
+  --degrau: polygon(0 var(--px), var(--px) var(--px), var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+    100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%,
+    var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+  --chanfro: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 0 color-mix(in srgb, #3a2416 30%, transparent), inset var(--px) var(--px) 0 0 color-mix(in srgb, #fff 55%, transparent);
+  --chanfro-fundo: inset var(--px) var(--px) 0 0 color-mix(in srgb, #3a2416 30%, transparent), inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 0 color-mix(in srgb, #fff 40%, transparent);
+}
+
+/* fonte pixel em tudo, texto nítido */
+html[data-estilo="pixel"] .evk,
+html[data-estilo="pixel"] .evc-raiz { font-family: var(--ev-fonte); -webkit-font-smoothing: none; font-smooth: never; }
+html[data-estilo="pixel"] .evk h1, html[data-estilo="pixel"] .evk h2, html[data-estilo="pixel"] .evk h3, html[data-estilo="pixel"] .evk h4 { font-weight: 700; letter-spacing: 0; }
+html[data-estilo="pixel"] .evk-kicker { font-weight: 700; letter-spacing: 0.08em; }
+html[data-estilo="pixel"] img { image-rendering: pixelated; }
+
+/* ───────── botões ───────── */
+html[data-estilo="pixel"] .evk-botao:not(.fantasma) {
+  font-family: var(--ev-fonte); font-weight: 600; letter-spacing: 0.01em;
+  background: var(--claro); color: var(--ev-text);
+  border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro);
+  transition: none;
+}
+html[data-estilo="pixel"] .evk-botao:not(.fantasma):hover:not(:disabled) { background: #fff3d6; }
+html[data-estilo="pixel"] .evk-botao:not(.fantasma):active:not(:disabled) { box-shadow: var(--chanfro-fundo); transform: translateY(2px); }
+html[data-estilo="pixel"] .evk-botao.primario { background: var(--ev-accent); color: var(--claro); text-shadow: 2px 2px 0 color-mix(in srgb, #3a2416 45%, transparent); }
+html[data-estilo="pixel"] .evk-botao.primario:hover:not(:disabled) { background: #e8553b; }
+html[data-estilo="pixel"] .evk-botao.perigo { background: var(--ev-accent-100); color: var(--ev-accent-700); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evk-botao.fantasma { font-family: var(--ev-fonte); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ───────── etiquetas e selos ───────── */
+html[data-estilo="pixel"] .evk-etiqueta { font-family: var(--ev-fonte); font-weight: 600; border: 2px solid currentColor; }
+html[data-estilo="pixel"] .evk-etiqueta.cheio { border-color: var(--ev-text); }
+
+/* ───────── cartões, painéis e campos ───────── */
+html[data-estilo="pixel"] .evk-cartao {
+  background: var(--ev-surface); border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro); padding: 14px;
+}
+html[data-estilo="pixel"] .evk-cartao.clicavel:hover { background: #f1e2c4; }
+html[data-estilo="pixel"] .evk-cartao.regua { border-top-width: var(--px); }
+html[data-estilo="pixel"] .evk-entrada, html[data-estilo="pixel"] .evk input[type="text"], html[data-estilo="pixel"] .evk input[type="search"], html[data-estilo="pixel"] .evk textarea, html[data-estilo="pixel"] .evk select {
+  font-family: var(--ev-fonte); background-color: var(--claro); color: var(--ev-text);
+  border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro-fundo);
+}
+
+/* abas internas do kit */
+html[data-estilo="pixel"] .evk-aba { font-family: var(--ev-fonte); font-weight: 600; }
+
+/* ───────── barra de topo: HUD escuro ───────── */
+html[data-estilo="pixel"] .evc-topo { background: var(--ev-text); color: var(--ev-bg); border-bottom: 4px solid #1f130b; box-shadow: inset 0 calc(-1 * var(--px)) 0 0 #5a3a24; }
+html[data-estilo="pixel"] .evc-topo .evk-kicker { color: var(--ouro); }
+html[data-estilo="pixel"] .evc-topo .evk-etiqueta { color: var(--ev-bg); background: #4a2f1d; border-color: #1f130b; }
+html[data-estilo="pixel"] .evc-relogio, html[data-estilo="pixel"] .evc-conta { border-left-color: #5a3a24; }
+html[data-estilo="pixel"] .evc-relogio .hora { color: var(--ouro); font-weight: 700; }
+html[data-estilo="pixel"] .evc-link { color: var(--ev-bg); font-family: var(--ev-fonte); text-decoration-thickness: 2px; }
+html[data-estilo="pixel"] .evc-link:hover { color: var(--ouro); }
+html[data-estilo="pixel"] .evc-motor, html[data-estilo="pixel"] .evc-zoom {
+  font-family: var(--ev-fonte); background: #4a2f1d; color: var(--ev-bg); border: var(--px) solid #1f130b; clip-path: var(--degrau); box-shadow: inset var(--px) var(--px) 0 0 #6b4a32;
+}
+html[data-estilo="pixel"] .evc-zoom button { color: var(--ev-bg); font-family: var(--ev-fonte); }
+html[data-estilo="pixel"] .evc-zoom button + button { border-left-color: #1f130b; }
+html[data-estilo="pixel"] .evc-menu-botao { color: var(--ev-bg); border-color: var(--ev-bg); }
+
+/* ───────── painel lateral ───────── */
+html[data-estilo="pixel"] .evc-painel { border-left: 4px solid var(--ev-text); box-shadow: inset var(--px) 0 0 0 #fff8e8; }
+html[data-estilo="pixel"] .evc-painel-topo { border-bottom: var(--px) solid var(--ev-text); background: #e3cfa9; }
+html[data-estilo="pixel"] .evc-abas { gap: 4px; padding: 6px; }
+html[data-estilo="pixel"] .evc-aba {
+  font-family: var(--ev-fonte); font-size: 12.5px; font-weight: 600; color: var(--ev-text);
+  background: var(--ev-bg); border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro);
+}
+html[data-estilo="pixel"] .evc-aba:hover { background: var(--claro); }
+html[data-estilo="pixel"] .evc-aba[aria-selected="true"] { color: var(--ouro); background: var(--ev-text); box-shadow: inset var(--px) var(--px) 0 0 #1f130b; }
+html[data-estilo="pixel"] .evc-aba b, html[data-estilo="pixel"] .evc-fab b {
+  font-family: var(--ev-fonte); font-weight: 700; color: var(--claro); background: var(--ev-accent); border: 2px solid var(--ev-text);
+}
+html[data-estilo="pixel"] .evc-recolher { font-family: var(--ev-fonte); color: var(--ev-text); }
+
+/* reunião em andamento: faixa de alerta de jogo */
+html[data-estilo="pixel"] .evc-reuniao { margin: 8px; background: var(--ev-accent-100); border: var(--px) solid var(--ev-accent-700); clip-path: var(--degrau); box-shadow: var(--chanfro); }
+html[data-estilo="pixel"] .evc-reuniao h3 { font-weight: 700; }
+
+/* ───────── sobre o mapa ───────── */
+html[data-estilo="pixel"] .evc-hud li, html[data-estilo="pixel"] .evc-aviso {
+  font-family: var(--ev-fonte); background: var(--ev-text); color: var(--ev-bg); border: var(--px) solid #1f130b; clip-path: var(--degrau); box-shadow: inset var(--px) var(--px) 0 0 #5a3a24;
+}
+html[data-estilo="pixel"] .evc-hud .quando { color: var(--ouro); }
+html[data-estilo="pixel"] .evc-legenda { font-family: var(--ev-fonte); color: var(--ev-text); background: var(--ev-bg); border: 2px solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-fab { border-radius: 0 !important; background: var(--ev-accent); border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro); }
+html[data-estilo="pixel"] .evc-painel-abrir { font-family: var(--ev-fonte); border: var(--px) solid var(--ev-text); }
+
+/* ───────── aba Setores e Córtex ───────── */
+html[data-estilo="pixel"] .evs-secao-topo { border-top: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evs-secao-topo h3 { font-weight: 700; letter-spacing: 0.06em; }
+html[data-estilo="pixel"] .evs-setor { border-left-width: var(--px); box-shadow: var(--chanfro), inset 6px 0 0 0 var(--evs-cor, var(--ev-divider)); }
+html[data-estilo="pixel"] .evcx { border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro); background: var(--ev-bg); }
+html[data-estilo="pixel"] .evcx-topo { border-bottom: var(--px) solid var(--ev-text); background: #e3cfa9; }
+html[data-estilo="pixel"] .evcx-motor .bolinha { border-radius: 0; }
+
+/* barra de rolagem de jogo */
+html[data-estilo="pixel"] .evc-painel-corpo::-webkit-scrollbar { width: 14px; }
+html[data-estilo="pixel"] .evc-painel-corpo::-webkit-scrollbar-track { background: #e3cfa9; border-left: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo::-webkit-scrollbar-thumb { background: var(--ev-text); border: var(--px) solid #e3cfa9; }
+html[data-estilo="pixel"] .evcx-palco { background: var(--ev-bg); }
+html[data-estilo="pixel"] .evcx-rodape { border-top: var(--px) solid var(--ev-text); }
+
+/* texto pequeno: a fonte pixel afina abaixo de 12px; sobe o corpo e escurece o tom (QA visual, rodada 2) */
+html[data-estilo="pixel"] { --ev-muted: #5e4330; }
+html[data-estilo="pixel"] .evc-legenda, html[data-estilo="pixel"] .evs-nota, html[data-estilo="pixel"] .evcx-sub,
+html[data-estilo="pixel"] .evk-mudo, html[data-estilo="pixel"] .evs-setor-desc, html[data-estilo="pixel"] .evc-reuniao .meta,
+html[data-estilo="pixel"] .evk-campo > .dica, html[data-estilo="pixel"] .evk-campo > .rotulo { font-size: max(12.5px, 1em); }
+html[data-estilo="pixel"] .evk-kicker { font-size: 11.5px; }
+
+/* ═════════ rodada 3: modais, campos, abas, estados, retrato, celular, login e chat ═════════ */
+
+/* ───────── modais ───────── */
+html[data-estilo="pixel"] .evk-modal-fundo { background: color-mix(in srgb, #1f130b 62%, transparent); }
+html[data-estilo="pixel"] .evk-modal {
+  background: var(--ev-bg); border: var(--px) solid var(--ev-text); clip-path: var(--degrau);
+  box-shadow: var(--chanfro); animation: none;
+}
+html[data-estilo="pixel"] .evk-modal-topo { background: #e3cfa9; border-bottom: var(--px) solid var(--ev-text); box-shadow: inset 0 var(--px) 0 0 #fff8e8; }
+html[data-estilo="pixel"] .evk-modal-topo h2 { font-weight: 700; }
+html[data-estilo="pixel"] .evk-modal-topo .evk-botao.fantasma { color: var(--ev-text); text-decoration: none; }
+html[data-estilo="pixel"] .evk-modal-topo .evk-botao.fantasma:hover { color: var(--ev-accent-700); background: var(--ev-hover); }
+html[data-estilo="pixel"] .evk-modal-acoes { background: #e3cfa9; border-top: var(--px) solid var(--ev-text); }
+
+/* ───────── campos ───────── */
+html[data-estilo="pixel"] .evk-campo > .rotulo { color: var(--ev-text); font-weight: 600; }
+html[data-estilo="pixel"] .evk-campo > .erro { font-weight: 600; }
+html[data-estilo="pixel"] .evk-entrada:hover { border-color: var(--ev-text); background-color: #fffdf6; }
+html[data-estilo="pixel"] .evk-entrada:focus-visible,
+html[data-estilo="pixel"] .evk textarea:focus-visible,
+html[data-estilo="pixel"] .evk select:focus-visible { outline: none; border-color: var(--ev-accent); box-shadow: var(--chanfro-fundo), inset 0 calc(-1 * var(--px)) 0 0 var(--ouro); }
+html[data-estilo="pixel"] .evk-entrada::placeholder, html[data-estilo="pixel"] .evk textarea::placeholder { color: #9a7a62; opacity: 1; }
+html[data-estilo="pixel"] .evk-entrada:disabled { opacity: 1; background-color: #e3cfa9; color: var(--ev-muted); }
+html[data-estilo="pixel"] select.evk-entrada, html[data-estilo="pixel"] .evk select {
+  appearance: none; padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h10v2H8v2H6v2H4V4H2V2H0z' fill='%233a2416'/%3E%3C/svg%3E");
+  background-position: right 11px center; background-size: 10px 6px; background-repeat: no-repeat;
+}
+html[data-estilo="pixel"] textarea.evk-entrada { line-height: 1.5; }
+
+/* alternador: trilho de madeira, pino quadrado */
+html[data-estilo="pixel"] .evk-alternador { font-family: var(--ev-fonte); }
+html[data-estilo="pixel"] .evk-alternador .trilho { width: 40px; height: 22px; border: var(--px) solid var(--ev-text); background: #e3cfa9; box-shadow: var(--chanfro-fundo); }
+html[data-estilo="pixel"] .evk-alternador .trilho::after { top: 2px; left: 2px; width: 12px; height: 12px; background: var(--ev-text); transition: none; }
+html[data-estilo="pixel"] .evk-alternador[aria-checked="true"] .trilho { border-color: var(--ev-text); background: var(--ev-accent); }
+html[data-estilo="pixel"] .evk-alternador[aria-checked="true"] .trilho::after { background: var(--claro); box-shadow: inset -2px -2px 0 0 #e3cfa9; transform: translateX(18px); }
+
+/* ───────── abas do kit (também as do login) ───────── */
+html[data-estilo="pixel"] .evk-abas { gap: 4px; border-bottom: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evk-aba {
+  margin: 0; padding: 7px 12px 6px; color: var(--ev-text); background: #e3cfa9;
+  border: var(--px) solid var(--ev-text); border-bottom: 0; clip-path: polygon(0 var(--px), var(--px) var(--px), var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px), 100% 100%, 0 100%);
+  box-shadow: inset var(--px) var(--px) 0 0 #fff8e8;
+}
+html[data-estilo="pixel"] .evk-aba:hover { background: var(--claro); color: var(--ev-text); }
+html[data-estilo="pixel"] .evk-aba[aria-selected="true"] { color: var(--ouro); background: var(--ev-text); font-weight: 700; box-shadow: inset var(--px) var(--px) 0 0 #5a3a24; }
+
+/* ───────── estados: vazio, carregando, linha ───────── */
+html[data-estilo="pixel"] .evk-vazio { border: var(--px) dashed color-mix(in srgb, #3a2416 55%, transparent); background: color-mix(in srgb, #e3cfa9 45%, transparent); }
+html[data-estilo="pixel"] .evk-vazio .titulo { font-weight: 700; }
+html[data-estilo="pixel"] .evk-vazio .texto { color: var(--ev-muted); font-size: max(12.5px, 1em); }
+html[data-estilo="pixel"] .evk-vazio.erro { border: var(--px) solid var(--ev-accent-700); background: var(--ev-accent-100); clip-path: var(--degrau); }
+html[data-estilo="pixel"] .evk-carregando { font-family: var(--ev-fonte); font-size: 13px; }
+html[data-estilo="pixel"] .evk-carregando .quadro { width: 9px; height: 9px; margin-right: 24px; background: var(--ev-accent); box-shadow: 12px 0 0 0 var(--ouro), 24px 0 0 0 var(--ev-text); }
+html[data-estilo="pixel"] .evk-linha { border-bottom: 2px dashed color-mix(in srgb, #3a2416 40%, transparent); }
+html[data-estilo="pixel"] .evk-linha > .valor { font-weight: 700; }
+
+/* ───────── retrato: moldura quadrada em degrau ───────── */
+html[data-estilo="pixel"] .evk-retrato { background: #e3cfa9; border: var(--px) solid var(--ev-text); clip-path: var(--degrau); font-weight: 700; }
+html[data-estilo="pixel"] .evk-retrato img { image-rendering: pixelated; }
+html[data-estilo="pixel"] .evk-retrato .ponto { border: 2px solid var(--ev-text); border-radius: 0 !important; }
+
+/* ───────── celular: menu do topo e folha inferior ───────── */
+html[data-estilo="pixel"] .evc-menu-botao { border-width: var(--px); clip-path: var(--degrau); background: #4a2f1d; border-color: #1f130b; box-shadow: inset var(--px) var(--px) 0 0 #6b4a32; }
+html[data-estilo="pixel"] .evc-menu-botao .tracos i { height: 3px; }
+html[data-estilo="pixel"] .evc-menu {
+  background: var(--ev-bg); border: var(--px) solid var(--ev-text); border-top: 0;
+  box-shadow: var(--chanfro); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+}
+html[data-estilo="pixel"] .evc-menu .evk-kicker { color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-menu-lista { gap: 8px; }
+html[data-estilo="pixel"] .evc-menu-zoom { border-top: var(--px) solid var(--ev-text); border-bottom: var(--px) solid var(--ev-text); }
+@media (max-width: 1180px) {
+  html[data-estilo="pixel"] .evc-alca { background: #e3cfa9; border-top: var(--px) solid var(--ev-text); box-shadow: inset 0 var(--px) 0 0 #fff8e8; font-family: var(--ev-fonte); }
+  html[data-estilo="pixel"] .evc-alca span { width: 42px; height: 6px; background: var(--ev-text); box-shadow: inset 0 -2px 0 0 #5a3a24; }
+  html[data-estilo="pixel"] .evc-alca em { font-weight: 700; color: var(--ev-text); font-size: 11px; }
+}
+
+/* ───────── tela de login ───────── */
+html[data-estilo="pixel"] .evk-entrar-arte::after { background: color-mix(in srgb, #14110f 22%, transparent); }
+html[data-estilo="pixel"] .evk-entrar-bloco { border-right: 6px solid var(--ev-text); box-shadow: inset calc(-1 * var(--px)) 0 0 0 #e3cfa9; }
+html[data-estilo="pixel"] .evk-entrar-bloco h1 { font-weight: 700; text-shadow: var(--px) var(--px) 0 #e3cfa9; }
+html[data-estilo="pixel"] .evk-entrar-form .evk-botao { min-height: 46px; }
+html[data-estilo="pixel"] .evk-entrar-erro { border: var(--px) solid var(--ev-accent-700); clip-path: var(--degrau); box-shadow: var(--chanfro); }
+html[data-estilo="pixel"] .evk-entrar-rodape { border-top: var(--px) solid var(--ev-text); font-size: max(12.5px, 1em); }
+@media (max-width: 760px) {
+  html[data-estilo="pixel"] .evk-entrar-bloco { border-right: 0; border-top: 6px solid var(--ev-text); box-shadow: inset 0 var(--px) 0 0 #fff8e8; }
+}
+
+/* ───────── chat flutuante ───────── */
+html[data-estilo="pixel"] .evk.evc-janela {
+  border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro);
+  animation-timing-function: steps(3, end);
+}
+html[data-estilo="pixel"] .evc-chat-topo { background: #e3cfa9; border-bottom: var(--px) solid var(--ev-text); box-shadow: inset 0 var(--px) 0 0 #fff8e8; }
+html[data-estilo="pixel"] .evc-nome, html[data-estilo="pixel"] .evc-item .nome { font-weight: 700; }
+html[data-estilo="pixel"] .evc-subtitulo { font-size: 12.5px; }
+html[data-estilo="pixel"] .evc-quem-e { font-family: var(--ev-fonte); }
+html[data-estilo="pixel"] .evc-letra { border: var(--px) solid var(--ev-text); clip-path: var(--degrau); font-weight: 700; }
+html[data-estilo="pixel"] .evc-ponto { border-radius: 0 !important; border: 2px solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-busca { border-bottom: var(--px) solid var(--ev-text); background: var(--ev-bg); }
+html[data-estilo="pixel"] .evk .evc-busca input { font-family: var(--ev-fonte); background: transparent; border: 0; clip-path: none; box-shadow: none; }
+html[data-estilo="pixel"] .evc-busca:focus-within { box-shadow: inset 0 calc(-1 * var(--px)) 0 0 var(--ouro); }
+html[data-estilo="pixel"] .evc-item { font-family: var(--ev-fonte); border-bottom: 2px dashed color-mix(in srgb, #3a2416 35%, transparent); }
+html[data-estilo="pixel"] .evc-item.fixado { background: #e3cfa9; border-bottom: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-item .quando, html[data-estilo="pixel"] .evc-item .sub { font-size: max(12px, 1em); }
+html[data-estilo="pixel"] .evc-selo-linha { border: 2px solid var(--ev-text); font-weight: 700; }
+html[data-estilo="pixel"] .evc-faixa { border-bottom: var(--px) solid var(--ev-accent-700); font-size: 12.5px; }
+html[data-estilo="pixel"] .evc-faixa.fraca { border-bottom: var(--px) solid var(--ev-text); background: #e3cfa9; }
+html[data-estilo="pixel"] .evc-barra-reuniao { background: #e3cfa9; border-bottom: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-dica { border: var(--px) dashed color-mix(in srgb, #3a2416 55%, transparent); background: color-mix(in srgb, #e3cfa9 45%, transparent); font-size: 13px; }
+html[data-estilo="pixel"] .evc-dia span { font-weight: 700; color: var(--ev-text); background: #e3cfa9; border: 2px solid var(--ev-text); font-size: 11px; }
+html[data-estilo="pixel"] .evc-sistema { font-size: 12.5px; }
+
+/* balões: placa de diálogo de jogo */
+html[data-estilo="pixel"] .evc-balao { padding: 8px 11px 6px; clip-path: var(--degrau); box-shadow: var(--chanfro); animation-timing-function: steps(2, end); }
+html[data-estilo="pixel"] .evc-linha-msg.dele .evc-balao { background: var(--claro); border: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-linha-msg.minha .evc-balao { background: #ffd9c9; border: var(--px) solid var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-linha-msg.erro .evc-balao { outline: 0; border-style: dashed; border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-quem { font-weight: 700; font-size: 12px; }
+html[data-estilo="pixel"] .evc-hora { font-size: 11px; }
+html[data-estilo="pixel"] .evc-bloco { border: var(--px) solid #1f130b; box-shadow: inset var(--px) var(--px) 0 0 #5a3a24; }
+html[data-estilo="pixel"] .evc-digitando .pts i { width: 6px; height: 6px; animation-timing-function: steps(2, end); }
+html[data-estilo="pixel"] .evc-reenviar { font-family: var(--ev-fonte); font-weight: 700; border: 2px solid var(--ev-accent-700); background: var(--claro); }
+html[data-estilo="pixel"] .evc-anexo { font-family: var(--ev-fonte); background: var(--claro); border: 2px solid var(--ev-text); box-shadow: var(--chanfro); }
+html[data-estilo="pixel"] .evc-anexo .tipo { font-weight: 700; }
+html[data-estilo="pixel"] .evc-novas { font-family: var(--ev-fonte); font-weight: 700; border: var(--px) solid #1f130b; clip-path: var(--degrau); box-shadow: inset var(--px) var(--px) 0 0 #5a3a24; }
+
+/* campo de digitar e botão de enviar */
+html[data-estilo="pixel"] .evc-envio { background: #e3cfa9; border-top: var(--px) solid var(--ev-text); box-shadow: inset 0 var(--px) 0 0 #fff8e8; }
+html[data-estilo="pixel"] .evc-campo {
+  font-family: var(--ev-fonte); background-color: var(--claro); border: var(--px) solid var(--ev-text);
+  clip-path: var(--degrau); box-shadow: var(--chanfro-fundo);
+}
+html[data-estilo="pixel"] .evc-campo:focus { border-color: var(--ev-accent); box-shadow: var(--chanfro-fundo), inset 0 calc(-1 * var(--px)) 0 0 var(--ouro); }
+html[data-estilo="pixel"] .evc-campo:disabled { background-color: #e3cfa9; }
+html[data-estilo="pixel"] .evc-enviar { color: var(--claro); background: var(--ev-accent); border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro); }
+html[data-estilo="pixel"] .evc-enviar:hover:not(:disabled) { background: #e8553b; }
+html[data-estilo="pixel"] .evc-enviar:active:not(:disabled) { box-shadow: var(--chanfro-fundo); transform: translateY(2px); }
+html[data-estilo="pixel"] .evc-enviar:disabled { opacity: 1; background: #c9a98f; color: var(--ev-bg); cursor: not-allowed; }
+
+/* chat em tela inteira no celular: sem moldura externa */
+@media (max-width: 720px) {
+  html[data-estilo="pixel"] .evk.evc-janela { border: 0; clip-path: none; box-shadow: none; }
+}

@@ -1,0 +1,76 @@
+/* Aba Setores, detalhe do setor e ficha do agente. Só o que o kit (evk) não cobre. Prefixo evs. */
+
+.evs { display: flex; flex-direction: column; gap: 16px; padding: 16px; font-family: var(--ev-fonte); color: var(--ev-text); min-width: 0; }
+.evs h2, .evs h3, .evs p { margin: 0; }
+
+/* cabeçalho de seção: título forte com régua de 2px em cima e a nota à direita */
+.evs-secao { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.evs-secao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 2px solid var(--ev-text); padding-top: 8px; }
+.evs-secao-topo h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.evs-nota { font-size: 12px; color: var(--ev-muted); }
+.evs-texto { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
+.evs-titulo { font-size: 26px; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+
+.evs-voltar { align-self: flex-start; }
+
+/* grade de cartões de setor: uma coluna no celular, duas quando o painel tem largura */
+.evs-grade { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@container (min-width: 560px) { .evs-grade { grid-template-columns: 1fr 1fr; } }
+.evs-raiz { container-type: inline-size; }
+
+/* a cor do setor entra como faixa lateral: identifica a sala sem brigar com o acento único */
+.evs-setor { border-left: 6px solid var(--evs-cor, var(--ev-divider)); }
+.evs-setor-meta { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.evs-setor-desc { font-size: 13px; color: var(--ev-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.evs-setor .evk-barra > span { background: var(--evs-cor, var(--ev-accent)); }
+
+/* botões de ação: duas colunas, rótulo à esquerda (o kit já alinha) */
+.evs-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.evs-acoes > .inteiro { grid-column: 1 / -1; }
+@media (max-width: 340px) { .evs-acoes { grid-template-columns: 1fr; } }
+
+/* linha de pessoa da equipe */
+.evs-lista { display: flex; flex-direction: column; }
+.evs-pessoa { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--ev-divider-suave); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.evs-pessoa:hover { background: var(--ev-hover); }
+.evs-pessoa.recuo { padding-left: 24px; }
+.evs-pessoa .quem { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.evs-pessoa .nome { font-weight: 800; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evs-pessoa .cargo { font-size: 12px; color: var(--ev-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* item genérico de lista (demanda, memória, arquivo, registro) */
+.evs-item { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--ev-divider-suave); min-width: 0; }
+.evs-item.apagado { opacity: 0.55; }
+.evs-item-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.evs-item-topo .nome { font-weight: 600; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.evs-item-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.evs-registro { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--ev-divider-suave); font-size: 13px; }
+.evs-registro .quando { color: var(--ev-muted); font-variant-numeric: tabular-nums; }
+
+/* formulário curto dentro de um bloco */
+.evs-form { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--ev-surface); }
+.evs-form-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* cabeçalho da ficha: retrato grande à esquerda, identidade à direita */
+.evs-ficha-topo { display: flex; gap: 16px; align-items: flex-start; }
+.evs-ficha-topo .evk-retrato { flex: none; border: 2px solid var(--ev-text); }
+.evs-ficha-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.evs-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.evs-agora { font-size: 13px; line-height: 1.4; padding: 8px 12px; background: var(--ev-text); color: var(--ev-bg); overflow-wrap: anywhere; }
+.evs-barras { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--ev-surface); }
+
+/* grade rótulo e valor do protótipo (rótulo com 92px) */
+.evs-dados { display: grid; grid-template-columns: 92px 1fr; gap: 8px 12px; font-size: 14px; }
+.evs-dados dt { color: var(--ev-muted); font-size: 12px; padding-top: 2px; }
+.evs-dados dd { margin: 0; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; white-space: pre-wrap; }
+
+.evs-pisca { animation: evs-pisca 1.2s steps(2, start) infinite; color: var(--ev-accent-700); font-size: 12px; font-weight: 600; }
+@keyframes evs-pisca { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .evs-pisca { animation: none; } }
+
+@media (max-width: 420px) {
+  .evs { padding: 12px; }
+  .evs-titulo { font-size: 22px; }
+  .evs-dados { grid-template-columns: 1fr; gap: 2px 0; }
+  .evs-dados dd { padding-bottom: 8px; }
+}

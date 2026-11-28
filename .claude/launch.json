@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "escritorio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "escritorio/dashboard",
+        "run",
+        "dev"
+      ],
+      "port": 4178
+    }
+  ]
+}

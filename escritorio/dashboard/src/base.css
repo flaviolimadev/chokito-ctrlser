@@ -1,0 +1,8 @@
+/* O painel de origem carrega o Tailwind por baixo; o escritório só precisa do reset mínimo dele. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+html, body, #raiz { height: 100%; }
+body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+button, input, select, textarea { font: inherit; color: inherit; background: transparent; }
+button { cursor: pointer; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: inherit; }

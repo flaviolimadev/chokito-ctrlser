@@ -1,0 +1,46 @@
+# Repositório git LOCAL do escritório, sem remoto. Guarda regras (CLAUDE.md), memória, fichas dos
+# agentes, skills, o escritório, o catálogo e o molde neutro de sistemas. Ponto de versão ao fim de
+# cada trabalho (regra 9 do CLAUDE.md). Nada daqui sobe para lugar nenhum sem o dono pedir.
+
+# pastas de trabalho, ambientes e modelos não entram no kit
+/app/
+
+# cada sistema criado pela Fábrica mora em pasta própria, com repositório próprio
+/sistemas/
+
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+npm-debug.log
+*.log
+
+# segredos e configuração local (nunca versionar)
+.env
+.env.*
+!.env.example
+*.local.json
+.claude/settings.local.json
+
+# feed vivo da sessão (escrito pelo gancho)
+escritorio/estado/eventos.jsonl
+
+# build da dashboard
+escritorio/dashboard/dist/
+
+# peso: ambientes, modelos, programas de terceiros, caches e instaladores (só na raiz)
+/envs/
+/modelos/
+/vendor/
+/cache/
+/downloads/
+
+# projetos e entregas: mídia pesada fica de fora
+/projetos/
+/entregas/
+
+# molde: dependências instaladas e build não entram
+/molde/vendor/
+/molde/public/build/
+
+*.part

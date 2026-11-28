@@ -1,0 +1,14 @@
+{
+  "name": "escritorio-virtual",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Escritório virtual de agentes para o Claude Code: setores, memória e dashboard animada.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/bootstrap.mjs",
+    "dashboard": "npm --prefix escritorio/dashboard run dev"
+  }
+}

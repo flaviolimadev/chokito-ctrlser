@@ -1,0 +1,91 @@
+/* Abas Memória e Registro. Só o que o kit (evk) não cobre. Prefixo evm. */
+
+.evm { display: flex; flex-direction: column; gap: 16px; padding: 16px; font-family: var(--ev-fonte); color: var(--ev-text); min-width: 0; container-type: inline-size; }
+.evm h2, .evm h3, .evm p { margin: 0; }
+.evm-titulo { font-size: 24px; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+.evm-texto { font-size: 13px; line-height: 1.45; color: var(--ev-muted); overflow-wrap: anywhere; }
+.evm-forte { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; }
+.evm-meta { font-size: 12px; color: var(--ev-muted); overflow-wrap: anywhere; }
+.evm-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+
+/* seção: régua de 2px em cima, título em caixa alta e nota à direita */
+.evm-secao { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.evm-secao-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 12px; border-top: 2px solid var(--ev-text); padding-top: 8px; }
+.evm-secao-topo h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.evm-lista { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.evm-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.evm-fila.entre { justify-content: space-between; }
+.evm-fila.base { align-items: flex-end; }
+.evm-fila .cresce { flex: 1; min-width: 160px; }
+.evm-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.evm-form { display: flex; flex-direction: column; gap: 12px; }
+.evm-duas { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 620px) { .evm-duas { grid-template-columns: 1fr 1fr; } }
+.evm-tres { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 620px) { .evm-tres { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* aviso com faixa lateral: o que o dono precisa ler antes de agir */
+.evm-aviso { border-left: 4px solid var(--ev-text); background: var(--ev-surface); padding: 9px 12px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.evm-aviso.acento { border-left-color: var(--ev-accent); background: var(--ev-accent-100); color: var(--ev-accent-800); }
+
+/* grafo: o quadro tem altura fixa para o canvas não pular enquanto a simulação assenta */
+.evm-grafo { position: relative; height: 420px; background: var(--ev-surface); border: 2px solid var(--ev-text); overflow: hidden; touch-action: none; }
+@container (min-width: 620px) { .evm-grafo { height: 520px; } }
+.evm-grafo canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.evm-grafo canvas.arrastando { cursor: grabbing; }
+.evm-grafo canvas.sobre { cursor: pointer; }
+.evm-grafo-zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.evm-grafo-zoom .evk-botao { background: var(--ev-bg); }
+.evm-grafo-dica { position: absolute; left: 8px; bottom: 8px; right: 8px; font-size: 11px; color: var(--ev-muted); pointer-events: none; }
+.evm-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
+.evm-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.evm-legenda i { width: 10px; height: 10px; display: inline-block; flex: none; }
+
+/* memória (linha de lista) */
+.evm-memoria { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: var(--ev-surface); border-left: 4px solid var(--ev-text); min-width: 0; }
+.evm-memoria.melhoria { border-left-color: var(--ev-accent); }
+.evm-memoria .titulo { font-weight: 800; font-size: 14px; overflow-wrap: anywhere; }
+
+/* contagem regressiva: o número grande é o destaque da Convivência */
+.evm-contagem { background: var(--ev-text); color: var(--ev-bg); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.evm-contagem .evk-kicker { color: var(--ev-accent); }
+.evm-contagem-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.evm-contagem-grade div { background: color-mix(in srgb, var(--ev-bg) 10%, transparent); padding: 10px 6px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.evm-contagem-grade strong { font-size: clamp(26px, 9cqw, 48px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.evm-contagem-grade span { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+.evm-contagem p { font-size: 12px; opacity: 0.8; }
+
+/* seletor de tema: caixas retas que ligam e desligam */
+.evm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.evm-chip { cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; padding: 6px 10px; min-height: 32px; background: transparent; color: var(--ev-text); border: 1px solid var(--ev-divider); text-align: left; }
+.evm-chip:hover:not(:disabled) { background: var(--ev-hover); }
+.evm-chip:disabled { opacity: 0.5; cursor: default; }
+.evm-chip[aria-pressed="true"] { background: var(--ev-text); color: var(--ev-bg); border-color: var(--ev-text); font-weight: 800; }
+.evm-rotulo { display: block; font-size: 12px; margin-bottom: 5px; color: color-mix(in srgb, var(--ev-text) 70%, transparent); }
+.evm-poster { border: 2px solid var(--ev-text); padding: 12px; font-size: 18px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.evm-poster.mudo { font-size: 13px; font-weight: 400; color: var(--ev-muted); border-style: dashed; border-width: 1px; }
+.evm-roda { display: flex; flex-wrap: wrap; gap: 8px; }
+.evm-roda button { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; background: var(--ev-surface); border: 0; font: inherit; font-size: 13px; font-weight: 600; color: inherit; cursor: pointer; text-align: left; }
+.evm-roda button:hover { background: color-mix(in srgb, #201e1d 12%, var(--ev-bg)); }
+
+/* cartões e grade */
+.evm-grade { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@container (min-width: 620px) { .evm-grade { grid-template-columns: 1fr 1fr; } }
+.evm-influ { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--ev-surface); min-width: 0; }
+.evm-influ .cabeca { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.evm-influ .quem { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.evm-influ .nome { font-size: 17px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.evm-foto { width: 64px; height: 64px; flex: none; background: var(--ev-text); color: var(--ev-bg); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; overflow: hidden; }
+.evm-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.evm-cortado { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* registro */
+.evm-evento { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--ev-divider-suave); min-width: 0; }
+.evm-evento .hora { flex: none; width: 62px; font-size: 12px; color: var(--ev-muted); font-variant-numeric: tabular-nums; line-height: 1.3; padding-top: 2px; }
+.evm-evento .corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.evm-evento .txt { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.evm-vago { width: 28px; height: 28px; flex: none; background: var(--ev-divider-suave); }
+.evm-interruptor { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--ev-surface); border-left: 4px solid var(--ev-ok); }
+.evm-interruptor.desligado { border-left-color: var(--ev-accent); background: var(--ev-accent-100); }
+.evm-interruptor .estado { font-size: 20px; font-weight: 800; line-height: 1.1; }

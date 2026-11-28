@@ -1,0 +1,32 @@
+{
+  "nome": "Meu Escritório",
+  "dono": "",
+  "segmento": "geral",
+  "porta": 4178,
+  "marca": {
+    "nome": "Meu Escritório",
+    "segmento": "geral",
+    "descricao": "Escritório virtual de agentes de IA comandado pelo Claude Code.",
+    "cores": {
+      "fundo": "#201e1d",
+      "destaque": "#ec3013",
+      "tinta": "#f3ece1"
+    },
+    "estilo": "pixel"
+  },
+  "dashboard": {
+    "porta": 4178,
+    "abrirNavegador": true
+  },
+  "motor": {
+    "ligado": false,
+    "notas": "O motor autônomo é opcional e não vem neste kit. Aqui se usam os subagentes normais do Claude Code e a dashboard reflete a atividade pelo gancho."
+  },
+  "licenca": {
+    "titular": "carloseduardolimadasilvabigode@gmail.com",
+    "email": "carloseduardolimadasilvabigode@gmail.com",
+    "data": "2026-11-28",
+    "codigo": "64BF-B0A5-5277",
+    "termos": "uso pessoal e intransferível, sem repasse"
+  }
+}

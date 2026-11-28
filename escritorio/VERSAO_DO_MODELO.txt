@@ -1,0 +1,2 @@
+9011404b2d067f2eb4f789f191256fe8f05919f0
+2026-11-24 Fábrica de Apps · molde Laravel neutro embutido em molde/

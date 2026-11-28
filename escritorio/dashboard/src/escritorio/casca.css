@@ -1,0 +1,162 @@
+/*
+ * Casca do Escritório Virtual: barra de topo, palco, painel lateral, avisos e formulários dos modais.
+ * Prefixo evc para não colidir com o kit (evk) nem com as abas. Tokens --ev-* vêm de ui/escritorio.css.
+ * Dois cortes: até 1180px as ações da barra viram menu; até 860px o painel vira folha inferior.
+ */
+
+.evc-raiz { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--ev-bg); }
+.evc-corpo { flex: 1; min-height: 0; display: flex; position: relative; }
+.evc-palco { flex: 1; min-width: 0; position: relative; overflow: hidden; background: var(--ev-surface); touch-action: none; }
+.evc-centro { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; }
+.evc-centro > * { max-width: 420px; }
+.evc-desligado { position: absolute; left: 0; right: 0; top: 0; margin: 0; padding: 6px 12px; z-index: 6; background: var(--ev-text); color: var(--ev-bg); font-size: 12px; font-weight: 600; pointer-events: none; }
+
+/* ───────── barra de topo ───────── */
+.evc-topo { position: relative; z-index: 40; flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; background: var(--ev-bg); border-bottom: 2px solid var(--ev-text); }
+.evc-marca { display: flex; flex-direction: column; line-height: 1.1; flex: none; }
+.evc-marca strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.evc-marca .evk-kicker { margin: 2px 0 0; }
+.evc-relogio { display: flex; align-items: center; gap: 8px; flex: none; padding-left: 12px; border-left: 2px solid var(--ev-divider-suave); }
+.evc-relogio .hora { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.evc-espaco { flex: 1; min-width: 0; }
+.evc-acoes { display: flex; align-items: center; gap: 6px; flex: none; }
+.evc-conta { display: flex; align-items: center; gap: 6px; flex: none; padding-left: 10px; border-left: 2px solid var(--ev-divider-suave); }
+.evc-link { font-size: 12px; font-weight: 600; color: var(--ev-text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.evc-link:hover { color: var(--ev-accent-700); }
+
+.evc-motor { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; color: var(--ev-text); background: none; border: 2px solid var(--ev-divider); white-space: nowrap; flex: none; }
+.evc-motor:hover { background: var(--ev-hover); }
+.evc-motor .ponto { width: 9px; height: 9px; background: var(--ev-muted); flex: none; }
+.evc-motor .curto { display: none; }
+.evc-motor.online .ponto { background: var(--ev-ok); }
+.evc-motor.offline { border-color: var(--ev-accent); color: var(--ev-accent-700); }
+.evc-motor.offline .ponto { background: var(--ev-accent); animation: evc-piscar 1.1s steps(2, end) infinite; }
+.evc-comando { margin: 6px 0 0; padding: 12px; background: var(--ev-text); color: var(--ev-bg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+.evc-zoom { display: inline-flex; flex: none; border: 2px solid var(--ev-divider); }
+.evc-zoom button { min-width: 30px; min-height: 26px; padding: 0 8px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; color: var(--ev-text); background: none; border: 0; }
+.evc-zoom button + button { border-left: 2px solid var(--ev-divider); }
+.evc-zoom button:hover { background: var(--ev-hover); }
+.evc-zoom .encaixar { min-width: 62px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.evc-menu-botao { display: none; width: 38px; height: 38px; flex: none; place-items: center; cursor: pointer; color: var(--ev-text); background: none; border: 2px solid var(--ev-text); }
+.evc-menu-botao .tracos { display: grid; gap: 4px; }
+.evc-menu-botao .tracos i { display: block; width: 18px; height: 2px; background: currentColor; }
+.evc-menu { position: absolute; top: 100%; right: 0; width: min(320px, 100vw); display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--ev-bg); border: 2px solid var(--ev-text); border-top: 0; box-shadow: var(--ev-sombra-g); max-height: calc(100dvh - 60px); overflow-y: auto; }
+.evc-menu-lista { display: flex; flex-direction: column; gap: 6px; }
+.evc-menu-lista > * { width: 100%; min-height: 40px; text-decoration: none; }
+.evc-menu-zoom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 0; border-top: 2px solid var(--ev-divider-suave); border-bottom: 2px solid var(--ev-divider-suave); }
+
+@media (max-width: 1180px) {
+  .evc-acoes, .evc-conta { display: none; }
+  .evc-menu-botao { display: grid; }
+}
+@media (min-width: 1181px) { .evc-menu { display: none; } }
+@media (max-width: 560px) {
+  .evc-topo { gap: 8px; padding: 6px 10px; }
+  .evc-marca strong { font-size: 15px; }
+  .evc-relogio { padding-left: 8px; }
+  .evc-relogio .hora { font-size: 16px; }
+  .evc-relogio .evk-etiqueta, .evc-zoom, .evc-motor .texto { display: none; }
+  .evc-motor { padding: 4px 8px; min-height: 38px; }
+  .evc-motor .curto { display: inline; }
+}
+/* telas muito estreitas: sobra só o ponto colorido, para o botão de menu não sair da tela */
+@media (max-width: 359px) { .evc-motor .curto { display: none; } }
+
+/* ───────── sobre o mapa ───────── */
+.evc-legenda { position: absolute; left: 12px; bottom: 12px; z-index: 5; margin: 0; padding: 4px 8px; font-size: 11px; color: var(--ev-muted); background: color-mix(in srgb, var(--ev-bg) 86%, transparent); pointer-events: none; }
+.evc-hud { position: absolute; right: 12px; top: 12px; z-index: 5; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; max-width: min(360px, calc(100% - 24px)); pointer-events: none; }
+.evc-hud li { display: flex; gap: 8px; padding: 5px 9px; font-size: 12px; line-height: 1.35; background: color-mix(in srgb, var(--ev-text) 88%, transparent); color: var(--ev-bg); animation: evc-entrar 0.25s ease-out; }
+.evc-hud li + li { opacity: 0.7; }
+.evc-hud .quando { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ev-accent) 70%, #fff); }
+.evc-hud .oque { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.evc-avisos { position: fixed; left: 50%; top: 68px; z-index: 95; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; width: min(440px, calc(100vw - 24px)); pointer-events: none; }
+.evc-aviso { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; line-height: 1.35; background: var(--ev-text); color: var(--ev-bg); border-left: 4px solid var(--ev-ok); box-shadow: var(--ev-sombra-g); pointer-events: auto; animation: evc-entrar 0.2s ease-out; }
+.evc-aviso.erro { border-left-color: var(--ev-accent); }
+.evc-aviso span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.evc-aviso button { flex: none; display: grid; place-items: center; width: 22px; height: 22px; cursor: pointer; color: inherit; background: none; border: 0; opacity: 0.7; }
+.evc-aviso button:hover { opacity: 1; }
+
+.evc-fab { position: absolute; right: 16px; bottom: 16px; z-index: 20; width: 56px; height: 56px; display: grid; place-items: center; cursor: pointer; color: #fff; background: var(--ev-accent); border: 0; border-radius: 50% !important; box-shadow: var(--ev-sombra-g); }
+.evc-fab:hover { background: var(--ev-accent-600); }
+.evc-fab b { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--ev-text); border-radius: 11px !important; }
+.evc-fab.reuniao { outline: 3px solid color-mix(in srgb, var(--ev-accent) 45%, transparent); outline-offset: 3px; animation: evc-piscar 1.2s steps(2, end) infinite; }
+
+/* com o painel aberto a janela do chat abre sobre o mapa, no mesmo canto do botão, e o painel segue legível ao lado */
+@media (min-width: 861px) {
+  .evc-raiz[data-painel="aberto"] .evc-janela { right: calc(420px + 16px); }
+}
+
+/* ───────── painel lateral (desktop) ───────── */
+.evc-painel { flex: none; width: 420px; max-width: 100%; display: flex; flex-direction: column; min-height: 0; background: var(--ev-bg); border-left: 2px solid var(--ev-text); }
+.evc-painel[data-aberto="false"] { display: none; }
+.evc-painel-abrir { position: absolute; right: 0; top: 76px; z-index: 15; padding: 12px 7px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; writing-mode: vertical-rl; color: var(--ev-bg); background: var(--ev-text); border: 0; }
+.evc-painel-abrir:hover { background: var(--ev-accent); }
+.evc-alca { display: none; }
+.evc-painel-topo { flex: none; border-bottom: 2px solid var(--ev-text); }
+.evc-abas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.evc-aba { position: relative; min-height: 38px; padding: 6px 4px; cursor: pointer; font: inherit; font-size: 11.5px; font-weight: 600; text-align: left; padding-left: 9px; color: var(--ev-muted); background: none; border: 0; border-right: 1px solid var(--ev-divider-suave); border-bottom: 1px solid var(--ev-divider-suave); overflow: hidden; }
+.evc-aba span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evc-aba:hover { color: var(--ev-text); background: var(--ev-hover); }
+.evc-aba[aria-selected="true"] { color: var(--ev-bg); background: var(--ev-text); font-weight: 800; }
+.evc-aba b { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; color: #fff; background: var(--ev-accent); }
+.evc-recolher { display: block; width: 100%; padding: 4px 9px; cursor: pointer; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--ev-muted); background: var(--ev-surface); border: 0; }
+.evc-recolher:hover { color: var(--ev-accent-700); }
+/* sem respiro aqui: cada aba traz o seu (16px na raiz). Com os dois somados o conteúdo perdia 60px de largura */
+.evc-painel-corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0; background: var(--ev-bg); }
+.evc-painel-corpo > .evk-carregando, .evc-painel-corpo > .evk-vazio { margin: 16px; }
+/* sub-abas dentro do painel: mais juntas, para as cinco da Memória caberem sem cortar a última */
+.evc-painel-corpo .evk-abas .evk-aba { margin-right: 0; padding-right: 12px; }
+
+.evc-reuniao { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--ev-accent-100); border-bottom: 2px solid var(--ev-accent); }
+.evc-reuniao h3 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.evc-reuniao .meta { margin: 0; font-size: 12px; color: var(--ev-muted); }
+.evc-reuniao .botoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.evc-reuniao .piscando { animation: evc-piscar 1.1s steps(2, end) infinite; }
+
+/* ───────── painel como folha inferior (celular) ───────── */
+@media (max-width: 860px) {
+  .evc-painel, .evc-painel[data-aberto="false"] { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; width: auto; border-left: 0; border-top: 2px solid var(--ev-text); box-shadow: 0 -8px 24px color-mix(in srgb, #2d2b2b 18%, transparent); transition: height 0.22s ease; padding-bottom: env(safe-area-inset-bottom); }
+  .evc-painel[data-folha="recolhida"] { height: 56px; }
+  .evc-painel[data-folha="meia"] { height: 54dvh; }
+  .evc-painel[data-folha="cheia"] { height: calc(100dvh - 58px); }
+  .evc-painel[data-arrastando="true"] { transition: none; }
+  /* recolhida mostra só a alça: o resto sai do fluxo para não receber foco nem toque */
+  .evc-painel[data-folha="recolhida"] > :not(.evc-alca) { display: none; }
+  .evc-painel-abrir, .evc-recolher { display: none; }
+  .evc-alca { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 100%; height: 54px; cursor: grab; touch-action: none; font: inherit; color: var(--ev-text); background: var(--ev-bg); border: 0; }
+  .evc-painel:not([data-folha="recolhida"]) .evc-alca { height: 30px; }
+  .evc-painel:not([data-folha="recolhida"]) .evc-alca em { display: none; }
+  .evc-alca span { width: 44px; height: 4px; background: var(--ev-text); }
+  .evc-alca em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ev-muted); }
+  .evc-abas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .evc-aba { min-height: 36px; font-size: 11px; padding-left: 6px; }
+  /* o que flutua no palco sobe para não ficar atrás da folha recolhida */
+  .evc-fab { bottom: 72px; right: 12px; }
+  /* com a folha pela metade o botão de conversas sobe junto: o chat é o canal principal e não pode sumir atrás dela */
+  .evc-corpo:has(.evc-painel[data-folha="meia"]) .evc-fab { bottom: calc(54dvh + 14px); }
+  .evc-corpo:has(.evc-painel[data-folha="cheia"]) .evc-fab { display: none; }
+  .evc-legenda { bottom: auto; top: 8px; left: 8px; font-size: 10px; }
+  .evc-hud { top: 34px; right: 8px; left: 8px; max-width: none; }
+  .evc-hud li + li { display: none; }
+  .evc-avisos { top: 62px; }
+}
+
+/* ───────── formulários dos modais globais ───────── */
+.evc-form { display: flex; flex-direction: column; gap: 12px; }
+.evc-form-erro { margin: 0; padding: 9px 12px; font-size: 13px; font-weight: 600; color: var(--ev-accent-800); background: var(--ev-accent-100); border-left: 4px solid var(--ev-accent); }
+.evc-form-ajuda { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ev-muted); }
+.evc-form-acoes { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 2px solid var(--ev-divider); }
+.evc-escolha .lista { display: grid; gap: 0; max-height: 220px; overflow-y: auto; margin-top: 6px; border: 2px solid var(--ev-divider); }
+.evc-escolha label { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 6px 10px; cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--ev-divider-suave); }
+.evc-escolha label:hover { background: var(--ev-hover); }
+.evc-escolha input { width: 16px; height: 16px; flex: none; accent-color: var(--ev-accent); }
+
+@keyframes evc-piscar { 50% { opacity: 0.35; } }
+@keyframes evc-entrar { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .evc-motor.offline .ponto, .evc-fab.reuniao, .evc-reuniao .piscando, .evc-hud li, .evc-aviso { animation: none; }
+  .evc-painel { transition: none; }
+}

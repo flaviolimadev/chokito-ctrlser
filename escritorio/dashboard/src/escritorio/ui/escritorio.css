@@ -1,0 +1,168 @@
+/*
+ * Kit Modernist do Escritório Virtual.
+ * Regras do tema: raio zero, réguas de 2px, Archivo 400/600/800, tudo alinhado à esquerda,
+ * um acento só (vermelho) usado com parcimônia.
+ * As classes do kit usam o prefixo evk- para não brigar com as classes do painel antigo.
+ */
+:root {
+  --ev-bg: #f3f2f2;
+  --ev-surface: #eae9e9;
+  --ev-text: #201e1d;
+  --ev-accent: #ec3013;
+  --ev-accent-600: #dd2b0f;
+  --ev-accent-700: #ae1800;
+  --ev-accent-100: #fff2ef;
+  --ev-accent-800: #7c1405;
+  --ev-muted: #605d5d;
+  --ev-divider: color-mix(in srgb, #201e1d 40%, transparent);
+  --ev-divider-suave: color-mix(in srgb, #201e1d 16%, transparent);
+  --ev-hover: color-mix(in srgb, #201e1d 7%, transparent);
+  --ev-ok: #1f7a43;
+  --ev-alerta: #a85b00;
+  --ev-fonte: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ev-sombra-g: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+  --ev-1: 4px; --ev-2: 8px; --ev-3: 12px; --ev-4: 16px; --ev-6: 24px; --ev-8: 32px;
+}
+
+/* Escopo: tudo que é do escritório vive dentro de .evk (ou é um componente evk-*). */
+.evk, .evk * , .evk *::before, .evk *::after { box-sizing: border-box; border-radius: 0; }
+.evk { font-family: var(--ev-fonte); font-size: 15px; line-height: 1.55; color: var(--ev-text); background: var(--ev-bg); }
+.evk :focus { outline: none; }
+.evk :focus-visible { outline: 2px solid var(--ev-accent); outline-offset: 2px; }
+.evk ::selection { background: color-mix(in srgb, var(--ev-accent) 30%, transparent); }
+.evk h1, .evk h2, .evk h3, .evk h4 { font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 8px; }
+.evk p { margin: 0 0 12px; }
+.evk-mudo { color: var(--ev-muted); }
+
+/* Kicker: rótulo pequeno em caixa alta acima de um bloco. */
+.evk-kicker { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ev-accent); }
+.evk-kicker.neutro { color: var(--ev-muted); }
+
+/* Botão. Rótulo sempre à esquerda (regra do tema), por isso justify-content: flex-start. */
+.evk-botao { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; text-align: left; cursor: pointer; text-decoration: none;
+  font-family: var(--ev-fonte); font-weight: 800; font-size: 14px; line-height: 1.2; color: var(--ev-text);
+  background: transparent; border: 1px solid transparent; padding: 9px 14px; min-height: 38px; border-radius: 0; }
+.evk-botao:disabled { opacity: 0.45; cursor: not-allowed; }
+.evk-botao.primario { background: var(--ev-accent); color: var(--ev-bg); }
+.evk-botao.primario:hover:not(:disabled) { background: var(--ev-accent-600); }
+.evk-botao.primario:active:not(:disabled) { background: var(--ev-accent-700); }
+.evk-botao.secundario { border-color: var(--ev-divider); }
+.evk-botao.secundario:hover:not(:disabled) { background: var(--ev-hover); }
+.evk-botao.perigo { border-color: var(--ev-accent); color: var(--ev-accent-700); }
+.evk-botao.perigo:hover:not(:disabled) { background: var(--ev-accent-100); }
+.evk-botao.fantasma { color: var(--ev-accent-700); padding-inline: 4px; }
+.evk-botao.fantasma:hover:not(:disabled) { background: color-mix(in srgb, var(--ev-accent) 10%, transparent); }
+.evk-botao.bloco { width: 100%; }
+.evk-botao.pequeno { font-size: 12px; padding: 5px 10px; min-height: 30px; }
+.evk-botao.so-icone { width: 38px; padding: 0; justify-content: center; }
+.evk-botao.so-icone.pequeno { width: 30px; }
+.evk-botao svg { flex: none; }
+
+/* Etiqueta (tag). */
+.evk-etiqueta { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; padding: 3px 9px; white-space: nowrap; }
+.evk-etiqueta.neutro { background: color-mix(in srgb, #201e1d 9%, transparent); color: #444141; }
+.evk-etiqueta.acento { background: var(--ev-accent-100); color: var(--ev-accent-800); }
+.evk-etiqueta.cheio { background: var(--ev-accent); color: #fff; text-transform: uppercase; font-weight: 800; }
+.evk-etiqueta.contorno { border: 1px solid var(--ev-accent); color: var(--ev-accent-700); }
+.evk-etiqueta.ok { background: color-mix(in srgb, var(--ev-ok) 14%, transparent); color: var(--ev-ok); }
+.evk-etiqueta.alerta { background: color-mix(in srgb, var(--ev-alerta) 16%, transparent); color: var(--ev-alerta); }
+
+/* Cartão: bloco de superfície sobre o fundo, sem borda nem sombra. */
+.evk-cartao { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--ev-surface); text-align: left; width: 100%; border: 0; color: inherit; font: inherit; }
+.evk-cartao.clicavel { cursor: pointer; }
+.evk-cartao.clicavel:hover { background: color-mix(in srgb, #201e1d 12%, var(--ev-bg)); }
+.evk-cartao.regua { border-top: 2px solid var(--ev-divider); }
+.evk-cartao-titulo { font-weight: 800; font-size: 17px; line-height: 1.2; }
+
+/* Campos de formulário. */
+.evk-campo { display: block; }
+.evk-campo > .rotulo { display: block; font-size: 12px; margin-bottom: 5px; color: color-mix(in srgb, var(--ev-text) 70%, transparent); }
+.evk-campo > .dica { display: block; font-size: 11px; margin-top: 4px; color: var(--ev-muted); }
+.evk-campo > .erro { display: block; font-size: 12px; margin-top: 4px; color: var(--ev-accent-700); }
+.evk-entrada { width: 100%; min-height: 38px; padding: 7px 10px; font: inherit; font-size: 15px; color: var(--ev-text); caret-color: var(--ev-accent);
+  background: var(--ev-surface); border: 1px solid var(--ev-divider); border-radius: 0; appearance: none; }
+.evk-entrada:hover { border-color: color-mix(in srgb, var(--ev-text) 60%, transparent); }
+.evk-entrada:focus-visible { border-color: var(--ev-accent); outline-offset: 0; }
+.evk-entrada:disabled { opacity: 0.55; }
+textarea.evk-entrada { min-height: 90px; resize: vertical; line-height: 1.45; }
+select.evk-entrada { padding-right: 28px; background-image: linear-gradient(45deg, transparent 50%, var(--ev-text) 50%), linear-gradient(135deg, var(--ev-text) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 16px, calc(100% - 10px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+/* Alternador (liga e desliga). */
+.evk-alternador { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; background: none; border: 0; padding: 4px 0; color: inherit; font-family: inherit; text-align: left; }
+.evk-alternador:disabled { opacity: 0.45; cursor: not-allowed; }
+.evk-alternador .trilho { width: 36px; height: 20px; flex: none; border: 2px solid var(--ev-divider); background: var(--ev-surface); position: relative; }
+.evk-alternador .trilho::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: var(--ev-muted); transition: transform 0.12s; }
+.evk-alternador[aria-checked="true"] .trilho { border-color: var(--ev-accent); background: var(--ev-accent); }
+.evk-alternador[aria-checked="true"] .trilho::after { background: #fff; transform: translateX(16px); }
+
+/* Abas: fila com régua embaixo, a ativa ganha a régua vermelha. */
+.evk-abas { display: flex; gap: 0; border-bottom: 2px solid var(--ev-divider); overflow-x: auto; scrollbar-width: none; }
+.evk-abas::-webkit-scrollbar { display: none; }
+.evk-aba { flex: none; cursor: pointer; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -2px; padding: 9px 14px 9px 0; margin-right: 14px;
+  font-family: var(--ev-fonte); font-size: 13px; font-weight: 600; color: var(--ev-muted); text-align: left; display: inline-flex; align-items: center; gap: 6px; }
+.evk-aba:hover { color: var(--ev-text); }
+.evk-aba[aria-selected="true"] { color: var(--ev-text); font-weight: 800; border-bottom-color: var(--ev-accent); }
+.evk-abas.cheia .evk-aba { flex: 1; }
+
+/* Modal. No celular vira folha que sobe do rodapé e ocupa a largura toda. */
+.evk-modal-fundo { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, #2d2b2b 50%, transparent); }
+.evk-modal { width: min(540px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; background: var(--ev-bg); box-shadow: var(--ev-sombra-g); border-top: 2px solid var(--ev-accent); }
+.evk-modal.largo { width: min(820px, 100%); }
+.evk-modal-topo { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px 10px; border-bottom: 2px solid var(--ev-divider); }
+.evk-modal-topo h2 { font-size: 20px; margin: 2px 0 0; }
+.evk-modal-corpo { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.evk-modal-acoes { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 2px solid var(--ev-divider); }
+@media (max-width: 560px) {
+  .evk-modal-fundo { padding: 0; place-items: end stretch; }
+  .evk-modal, .evk-modal.largo { width: 100%; max-height: 92dvh; }
+  .evk-modal-acoes .evk-botao { flex: 1 1 100%; }
+}
+
+/* Retrato do agente. */
+.evk-retrato { flex: none; display: inline-grid; place-items: center; overflow: hidden; background: var(--ev-surface); color: var(--ev-text); font-weight: 800; letter-spacing: 0.02em; position: relative; user-select: none; }
+.evk-retrato img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.evk-retrato .ponto { position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; min-width: 8px; min-height: 8px; border: 2px solid var(--ev-bg); background: var(--ev-muted); }
+.evk-retrato .ponto.trabalhando { background: var(--ev-accent); }
+.evk-retrato .ponto.conversando { background: var(--ev-ok); }
+.evk-retrato .ponto.reuniao { background: #2f5fd0; }
+.evk-retrato .ponto.convivencia { background: var(--ev-alerta); }
+
+/* Barra de progresso ou de proporção. */
+.evk-barra { width: 100%; height: 8px; background: color-mix(in srgb, #201e1d 12%, transparent); overflow: hidden; }
+.evk-barra > span { display: block; height: 100%; background: var(--ev-accent); transition: width 0.25s; }
+.evk-barra-rotulo { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 4px; }
+
+/* Estados de lista: vazio, carregando e erro. */
+.evk-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px 14px; border: 2px dashed var(--ev-divider-suave); text-align: left; }
+.evk-vazio .titulo { font-weight: 800; font-size: 15px; }
+.evk-vazio .texto { font-size: 13px; color: var(--ev-muted); margin: 0; }
+.evk-vazio.erro { border-color: var(--ev-accent); border-style: solid; }
+.evk-vazio.erro .titulo { color: var(--ev-accent-700); }
+.evk-carregando { display: flex; align-items: center; gap: 10px; padding: 18px 2px; font-size: 13px; color: var(--ev-muted); }
+.evk-carregando .quadro { width: 12px; height: 12px; background: var(--ev-accent); animation: evk-pulsar 0.9s steps(2, end) infinite; }
+@keyframes evk-pulsar { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .evk-carregando .quadro { animation: none; } }
+
+/* Linha: rótulo à esquerda, valor à direita, régua fina embaixo. */
+.evk-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--ev-divider-suave); font-size: 14px; }
+.evk-linha > .rotulo { color: var(--ev-muted); font-size: 12px; flex: none; }
+.evk-linha > .valor { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.evk-regua { height: 2px; border: 0; margin: 12px 0; background: var(--ev-divider); }
+
+/* Tela de login. A arte ocupa a tela inteira e o formulário fica em um bloco à esquerda. */
+.evk-entrar { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 440px) 1fr; background: #14110f; }
+.evk-entrar-arte { position: fixed; inset: 0; background-size: cover; background-position: center; }
+.evk-entrar-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, #14110f 55%, transparent), transparent 60%); }
+.evk-entrar-bloco { position: relative; z-index: 1; background: var(--ev-bg); display: flex; flex-direction: column; gap: 18px; padding: 40px 32px 28px; min-height: 100dvh; border-right: 2px solid var(--ev-text); }
+.evk-entrar-bloco h1 { font-size: 40px; margin: 6px 0 0; }
+.evk-entrar-form { display: flex; flex-direction: column; gap: 12px; }
+.evk-entrar-rodape { margin-top: auto; font-size: 12px; color: var(--ev-muted); border-top: 2px solid var(--ev-divider); padding-top: 12px; }
+.evk-entrar-erro { border-left: 4px solid var(--ev-accent); background: var(--ev-accent-100); color: var(--ev-accent-800); padding: 9px 12px; font-size: 13px; font-weight: 600; }
+@media (max-width: 760px) {
+  .evk-entrar { grid-template-columns: 1fr; align-content: end; }
+  .evk-entrar-arte::after { background: linear-gradient(0deg, color-mix(in srgb, #14110f 70%, transparent), transparent 70%); }
+  /* no celular a arte aparece em cima e o bloco sobe do rodapé */
+  .evk-entrar-bloco { min-height: 0; margin-top: 34dvh; padding: 24px 18px 20px; border-right: 0; border-top: 2px solid var(--ev-accent); }
+  .evk-entrar-bloco h1 { font-size: 30px; }
+}

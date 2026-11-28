@@ -1,0 +1,159 @@
+/*
+ * Piloto pixel art · tema de jogo dentro das abas do painel lateral.
+ * Complementa ui/estilo-pixel.css (variáveis --px, --degrau, --chanfro, --ouro, --claro vêm de lá).
+ * Só vale com html[data-estilo="pixel"] e só dentro do corpo do painel (.evc-painel-corpo), para não tocar
+ * nas outras partes da tela.
+ *
+ * Cobre: trabalho.css (Demandas, Automações, Reuniões), memoria.css (Memória, Registro),
+ * setores.css (detalhe do setor e ficha do agente) e cortex.css.
+ *
+ * Linguagem: moldura de 3px com cantos em degrau, chanfro duro, faixa lateral como sombra interna sólida,
+ * réguas de 3px, barras em blocos, nada de raio, sombra borrada ou degradê.
+ */
+
+/* ───────── títulos e réguas de seção ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-topo h2, .evt-titulo, .evm-titulo, .evi-titulo, .evs-titulo, .evf h3, .evi-inc-topo h3,
+  .evk-cartao-titulo, .evcx-titulo h3, .evf-projeto header h4, .evi-cartao header h4, .evm-influ .nome, .evt-porta .nome,
+  .evt-aovivo .pauta, .evt-ata .pauta, .evm-interruptor .estado, .evk-vazio .titulo) { font-weight: 700; letter-spacing: 0; }
+
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-secao-topo, .evm-secao-topo, .evi-secao-topo, .evs-secao-topo) { border-top: var(--px) solid var(--ev-text); padding-top: 9px; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-secao-topo, .evm-secao-topo, .evi-secao-topo, .evs-secao-topo) h3 { font-weight: 700; letter-spacing: 0.06em; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-secao-topo .conta) { font-weight: 700; }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-topo { border-bottom: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-regua { height: var(--px); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-abas { border-bottom: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-aba[aria-selected="true"] { font-weight: 700; border-bottom: var(--px) solid var(--ev-accent); margin-bottom: calc(-1 * var(--px)); }
+
+/* ───────── cartões e blocos: moldura em degrau, faixa lateral vira sombra interna sólida ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-item, .evt-porta, .evt-entrega, .evt-conteudo, .evt-pergunta,
+  .evm-memoria, .evm-influ, .evm-interruptor, .evm-aviso, .evm-poster,
+  .evi-numero, .evi-pasta, .evi-aviso, .evi-resposta, .evi-previa-texto,
+  .evs-form, .evs-barras,
+  .evf-numero, .evf-projeto, .evf-alerta, .evi-cartao) {
+  border: var(--px) solid var(--ev-text); clip-path: var(--degrau);
+  box-shadow: inset 7px 0 0 0 var(--px-faixa, transparent), var(--chanfro);
+}
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-item, .evt-porta, .evt-entrega, .evt-conteudo, .evm-memoria, .evm-influ,
+  .evm-poster, .evi-numero, .evi-pasta, .evi-previa-texto, .evs-form, .evs-barras, .evf-numero, .evf-projeto, .evi-cartao) { background: var(--ev-surface); }
+/* com faixa: o texto recua para a faixa não encostar */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-memoria, .evm-aviso, .evm-interruptor, .evi-aviso, .evi-resposta, .evi-previa-texto, .evf-alerta, .evt-pergunta) { padding-left: 16px; }
+
+html[data-estilo="pixel"] .evc-painel-corpo .evm-memoria { --px-faixa: var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-memoria.melhoria { --px-faixa: var(--ev-accent); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-aviso { --px-faixa: var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-aviso.acento { --px-faixa: var(--ev-accent); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-interruptor { --px-faixa: var(--ev-ok); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-interruptor.desligado { --px-faixa: var(--ev-accent); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-aviso { --px-faixa: var(--ev-accent); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-aviso.neutro { --px-faixa: var(--ev-text); border-color: var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-aviso.ok { --px-faixa: var(--ev-ok); border-color: var(--ev-text); background: #dfe6c4; color: #2a6326; }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-resposta { --px-faixa: var(--ev-accent); background: var(--claro); }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-previa-texto { --px-faixa: var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-alerta { --px-faixa: var(--ev-accent); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-pergunta { --px-faixa: var(--ev-accent); border-color: var(--ev-accent-700); }
+html[data-estilo="pixel"] .evc-painel-corpo .evi-pasta[aria-pressed="true"] { --px-faixa: var(--ev-accent); padding-left: 16px; }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-projeto.com-alerta { --px-faixa: var(--ev-accent); padding-left: 18px; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evi-pasta, .evf-projeto, .evi-cartao, .evm-poster) { border-left-color: var(--ev-text); border-top-color: var(--ev-text); }
+/* faixa de cima (destaque, entrega): mesma ideia, deitada */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evf-numero.destaque, .evt-entrega) { box-shadow: inset 0 6px 0 0 var(--ev-accent), var(--chanfro); padding-top: 14px; }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-poster.mudo { border: var(--px) dashed color-mix(in srgb, var(--ev-text) 55%, transparent); clip-path: none; box-shadow: none; background: transparent; }
+
+/* rotina: já é cartão do kit; a faixa de 6px vira sombra interna */
+html[data-estilo="pixel"] .evc-painel-corpo .evt-rotina { box-shadow: inset 7px 0 0 0 var(--ev-text), var(--chanfro); padding-left: 18px; }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-rotina.parada { box-shadow: inset 7px 0 0 0 color-mix(in srgb, var(--ev-text) 30%, transparent), var(--chanfro); }
+
+/* hover duro nos blocos clicáveis */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-item, .evt-porta, .evi-pasta):hover { background: #f1e2c4; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-item, .evt-porta, .evi-pasta):active { box-shadow: inset 7px 0 0 0 var(--px-faixa, transparent), var(--chanfro-fundo); }
+
+/* grades de números: os blocos se separam em vez de colar numa malha de 2px */
+html[data-estilo="pixel"] .evc-painel-corpo .evf-grade { background: transparent; gap: 6px; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evi-pastas, .evt-portas, .evt-lista) { gap: 6px; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evf-numero .valor, .evi-numero .valor, .evf-metricas .valor) { font-weight: 700; letter-spacing: 0; }
+
+/* ───────── blocos escuros (ao vivo, contagem, agora, segredo): HUD de jogo ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-aovivo, .evm-contagem, .evs-agora, .evi-segredo) {
+  background: var(--ev-text); color: var(--ev-bg); border: var(--px) solid #1f130b; clip-path: var(--degrau); box-shadow: inset var(--px) var(--px) 0 0 #5a3a24;
+}
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-aovivo, .evm-contagem) .evk-kicker { color: var(--ouro); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-aovivo .dados { color: #ecdcc0; }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-aovivo .evk-botao.secundario { color: var(--ev-text); border-color: #1f130b; }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-contagem-grade { gap: 6px; }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-contagem-grade div { background: #4a2f1d; border: 2px solid #1f130b; box-shadow: inset 2px 2px 0 0 #6b4a32; }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-contagem-grade strong { font-weight: 700; color: var(--ouro); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-contagem-grade span { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; opacity: 1; color: #ecdcc0; }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-contagem p { opacity: 1; color: #ecdcc0; font-size: 12.5px; }
+
+/* ───────── chips e opções: botões quadrados que afundam quando marcados ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-chip, .evi-chip, .evt-opcao, .evm-roda button) {
+  font-family: var(--ev-fonte); font-size: 12.5px; font-weight: 600; color: var(--ev-text);
+  background: var(--claro); border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro);
+}
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-chip, .evi-chip, .evt-opcao, .evm-roda button):hover:not(:disabled) { background: #fff3d6; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-chip[aria-pressed="true"], .evi-chip[aria-pressed="true"], .evt-opcao.marcada) {
+  background: var(--ev-text); color: var(--ouro); font-weight: 700; box-shadow: inset var(--px) var(--px) 0 0 #1f130b;
+}
+
+/* ───────── etiquetas e barras em blocos ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo .evk-etiqueta { font-size: 12.5px; padding: 2px 8px; }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-etiqueta.neutro { color: var(--ev-text); background: color-mix(in srgb, var(--ev-text) 10%, transparent); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-etiqueta.alerta { color: #8a5208; }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-etiqueta.ok { color: #2a6326; }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-barra { height: 16px; padding: 2px; background: var(--claro); border: var(--px) solid var(--ev-text); box-shadow: inset 2px 2px 0 0 color-mix(in srgb, var(--ev-text) 25%, transparent); }
+/* blocos: corte duro a cada 10px, cor sólida (sem transição de tom) */
+html[data-estilo="pixel"] .evc-painel-corpo .evk-barra > span { background-image: repeating-linear-gradient(90deg, transparent 0 8px, var(--claro) 8px 10px); transition: width 0.3s steps(5, end); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-barra-rotulo { font-size: 12.5px; font-weight: 600; }
+
+/* ───────── listas e linhas: réguas de 3px ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-evento, .evi-arquivo, .evi-instrucao, .evs-pessoa, .evs-item, .evs-registro, .evk-linha) {
+  border-bottom: var(--px) solid var(--ev-divider-suave);
+}
+html[data-estilo="pixel"] .evc-painel-corpo .evi-inc-acoes { border-top: var(--px) solid var(--ev-divider-suave); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-gaveta { border-top: var(--px) solid var(--ev-divider-suave); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-gaveta > summary { font-weight: 700; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evs-pessoa .nome, .evi-arquivo .nome, .evm-memoria .titulo, .evt-fala b) { font-weight: 700; }
+html[data-estilo="pixel"] .evc-painel-corpo .evs-pessoa:hover { background: #f1e2c4; }
+
+/* linha do tempo: trilho de 3px e marcos quadrados com contorno */
+html[data-estilo="pixel"] .evc-painel-corpo .evt-tempo { border-left: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-tempo li::before { left: -22px; top: 4px; width: 10px; height: 10px; border: 2px solid var(--ev-text); background: var(--claro); }
+html[data-estilo="pixel"] .evc-painel-corpo .evt-tempo li.destaque::before { background: var(--ev-accent); }
+
+/* ───────── retratos, fotos, quadrinhos de cor ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-foto, .evs-ficha-topo .evk-retrato) { border: var(--px) solid var(--ev-text); clip-path: var(--degrau); }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evf-projeto header .cor, .evi-cartao header .cor) { width: 12px; height: 12px; border: 2px solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evm-vago { border: 2px solid var(--ev-divider-suave); background: transparent; }
+
+/* ───────── gráficos: quadro duro, sem cantos redondos ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo .evm-grafo { border: var(--px) solid var(--ev-text); clip-path: var(--degrau); box-shadow: var(--chanfro-fundo); }
+/* a legenda do grafo mantém o círculo: ela descreve a forma que o canvas desenha (agente e memória são círculos) */
+html[data-estilo="pixel"] .evc-painel-corpo .evm-legenda i { width: 12px; height: 12px; border: 2px solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evcx-legenda .ponto { border-radius: 0; border: 2px solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evcx-motor.on .bolinha { box-shadow: 0 0 0 2px var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-serie { shape-rendering: crispEdges; }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-serie rect { fill: color-mix(in srgb, var(--ev-text) 45%, transparent); }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-serie rect.hoje { fill: var(--ev-accent); }
+html[data-estilo="pixel"] .evc-painel-corpo .evf-serie text { opacity: 1; fill: var(--ev-muted); }
+
+/* ───────── estados vazios, alternador e mídia ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo .evk-vazio { border: var(--px) dashed color-mix(in srgb, var(--ev-text) 50%, transparent); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-vazio.erro { border: var(--px) solid var(--ev-accent-700); background: var(--ev-accent-100); clip-path: var(--degrau); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-alternador .trilho { border: var(--px) solid var(--ev-text); background: var(--claro); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-alternador .trilho::after { top: 1px; left: 1px; width: 12px; height: 12px; background: var(--ev-text); transition: none; }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-alternador[aria-checked="true"] .trilho { background: var(--ev-ok); border-color: var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-alternador[aria-checked="true"] .trilho::after { background: var(--claro); transform: translateX(14px); }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evt-midia, .evi-previa-midia) { border: var(--px) solid var(--ev-text); }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-carregando .quadro { border: 2px solid var(--ev-text); }
+
+/* ───────── legibilidade: a fonte pixel afina abaixo de 12.5px, então tudo pequeno sobe e escurece ───────── */
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evk-kicker, .evt-nota, .evt-meta, .evt-rotulo, .evt-tempo .quando, .evt-secao-vazia,
+  .evm-meta, .evm-rotulo, .evm-legenda, .evm-grafo-dica, .evm-evento .hora,
+  .evi-meta, .evi-nota, .evi-rotulo, .evi-mono, .evi-segredo, .evi-piscando, .evi-pasta .qtd, .evi-chip,
+  .evs-nota, .evs-pessoa .cargo, .evs-dados dt, .evs-pisca,
+  .evf-pequeno, .evf-numero .rotulo, .evf-metricas .rotulo, .evf-var, .evf-semdado, .evi-inc-meta, .evi-setores-rotulo,
+  .evcx-legenda, .evcx-agora, .evcx-motor, .evcx-sub,
+  .evk-linha > .rotulo, .evk-campo > .rotulo, .evk-campo > .dica, .evk-campo > .erro, .evk-botao.pequeno) { font-size: 12.5px; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evm-rotulo, .evi-rotulo, .evi-setores-rotulo, .evk-campo > .rotulo) { color: var(--ev-text); font-weight: 600; }
+html[data-estilo="pixel"] .evc-painel-corpo :is(.evf-numero .rotulo, .evf-metricas .rotulo, .evk-linha > .rotulo, .evs-dados dt) { color: var(--ev-muted); font-weight: 600; }
+html[data-estilo="pixel"] .evc-painel-corpo .evk-kicker.neutro { color: var(--ev-muted); }
+html[data-estilo="pixel"] .evc-painel-corpo .evcx-motor { font-weight: 700; }

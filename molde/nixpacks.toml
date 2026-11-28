@@ -1,0 +1,16 @@
+# Nixpacks: Laravel com a tela em React (Vite).
+# O caminho recomendado é o Dockerfile. Este arquivo fica para quem publica sem Docker.
+
+[phases.install]
+cmds = [
+  "npm ci",
+  "composer install --no-dev --optimize-autoloader --no-interaction"
+]
+
+[phases.build]
+cmds = [
+  "npm run build"
+]
+
+[start]
+cmd = "bash start.sh"
